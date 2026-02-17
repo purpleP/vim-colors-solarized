@@ -214,6 +214,7 @@ call Hl('Normal', {'gui': ['NONE'], 'guifg': s:c.base0, 'guibg': s:c.base03})
 call Hl('Comment', {'gui': ['italic'], 'guifg': s:c.base01, 'guibg': 'NONE'})
 "       *Comment         any comment
 
+call Hl('String', {'gui': ['NONE'], 'guifg': s:c.cyan, 'guibg': 'NONE'})
 call Hl('Constant', {'gui': ['NONE'], 'guifg': s:c.cyan, 'guibg': 'NONE'})
 "       *Constant        any constant
 "        String          a string constant: "this is a string"
@@ -222,10 +223,12 @@ call Hl('Constant', {'gui': ['NONE'], 'guifg': s:c.cyan, 'guibg': 'NONE'})
 "        Boolean         a boolean constant: TRUE, false
 "        Float           a floating point constant: 2.3e10
 
-call Hl('Identifier', {'gui': ['NONE'], 'guifg': s:c.blue, 'guibg': 'NONE'})
+call Hl('Function', {'gui': ['NONE'], 'guifg': s:c.blue, 'guibg': 'NONE'})
+call Hl('Identifier', {'gui': ['NONE'], 'guifg': s:c.base0, 'guibg': s:c.base03})
 "       *Identifier      any variable name
 "        Function        function name (also: methods for classes)
 "
+call Hl('Operator', {'gui': ['NONE'], 'guifg': s:c.green, 'guibg': 'NONE'})
 call Hl('Statement', {'gui': ['NONE'], 'guifg': s:c.green, 'guibg': 'NONE'})
 "       *Statement       any statement
 "        Conditional     if, then, else, endif, switch, etc.
@@ -235,6 +238,7 @@ call Hl('Statement', {'gui': ['NONE'], 'guifg': s:c.green, 'guibg': 'NONE'})
 "        Keyword         any other keyword
 "        Exception       try, catch, throw
 
+call Hl('Macro', {'gui': ['NONE'], 'guifg': s:c.orange, 'guibg': 'NONE'})
 call Hl('PreProc', {'gui': ['NONE'], 'guifg': s:c.orange, 'guibg': 'NONE'})
 "       *PreProc         generic Preprocessor
 "        Include         preprocessor #include
@@ -248,6 +252,7 @@ call Hl('Type', {'gui': ['NONE'], 'guifg': s:c.yellow, 'guibg': 'NONE'})
 "        Structure       struct, union, enum, etc.
 "        Typedef         A typedef
 
+call Hl('Delimiter', {'gui': ['NONE'], 'guifg': s:c.base0, 'guibg': s:c.base03})
 call Hl('Special', {'gui': ['NONE'], 'guifg': s:c.red, 'guibg': 'NONE'})
 "       *Special         any special symbol
 "        SpecialChar     special character in a constant
@@ -256,6 +261,7 @@ call Hl('Special', {'gui': ['NONE'], 'guifg': s:c.red, 'guibg': 'NONE'})
 "        SpecialComment  special things inside a comment
 "        Debug           debugging statements
 
+call Hl('Removed', {'gui': ['NONE'], 'guifg': s:c.red, 'guibg': 'NONE'})
 call Hl('Underlined', {'gui': ['underline'], 'guibg': 'NONE', 'guifg': s:c.violet})
 "       *Underlined      text that stands out, HTML links
 
@@ -616,6 +622,48 @@ let g:terminal_color_12 = s:c.base0
 let g:terminal_color_13 = s:c.violet
 let g:terminal_color_14 = s:c.base1
 let g:terminal_color_15 = s:c.base3
+
+
+" Treesitter links (Neovim 0.10+ compatibility)
+" ---------------------------------------------------------------------
+highlight! link @variable              Identifier
+highlight! link @variable.builtin      Special
+highlight! link @variable.parameter    Identifier
+highlight! link @variable.member       Identifier
+
+highlight! link @function              Function
+highlight! link @function.builtin      Special
+highlight! link @function.method       Function
+highlight! link @function.call         Normal
+highlight! link @function.macro        Macro
+
+highlight! link @keyword               Keyword
+highlight! link @keyword.function      Keyword
+highlight! link @keyword.operator      Operator
+highlight! link @keyword.return        Statement
+
+highlight! link @string                String
+highlight! link @string.regex          Special
+highlight! link @string.escape         Special
+
+highlight! link @type                  Type
+highlight! link @type.builtin          Type
+highlight! link @type.definition       Typedef
+
+highlight! link @property              Identifier
+highlight! link @field                 Identifier
+highlight! link @parameter             Identifier
+
+highlight! link @constant              Constant
+highlight! link @constant.builtin      Special
+highlight! link @constant.macro        Macro
+
+highlight! link @comment               Comment
+highlight! link @label                 Label
+highlight! link @operator              Operator
+highlight! link @punctuation           Normal
+highlight! link @punctuation.delimiter Delimiter
+highlight! link @punctuation.bracket   Delimiter
 
 " License
 " ---------------------------------------------------------------------
